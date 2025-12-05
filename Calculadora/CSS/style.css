@@ -1,0 +1,197 @@
+:root {
+    --color-primary: #0f5C29;   /* Verde */
+    --color-needs: #0f5C29;     /* 50% - Verde */
+    --color-wants: #612f00;     /* 30% - Café*/
+    --color-savings: #60ca4b;   /* 20% - Verde claro */
+    
+    --color-bg: #F4F4F4;
+    --color-text: #121212;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    padding-top: 80px; /* Espacio para el navbar fijo */
+}
+
+/* === NAVBAR Y OFFCANVAS (CONSERVADOS) === */
+.navbar-custom {
+    background-color: var(--color-primary);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.navbar-brand, .nav-link {
+    color: white !important;
+}
+.offcanvas-header {
+    background-color: var(--color-primary);
+    color: white;
+}
+.offcanvas-title {
+    color: white;
+}
+
+/* === TARJETA PRINCIPAL === */
+.calculator-card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px;
+    border: none;
+}
+
+.main-title {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* === BOTÓN DE CALCULAR === */
+.btn-calculate {
+    background-color: var(--color-savings); /* Amarillo llamativo */
+    color: var(--color-primary);
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    transition: transform 0.2s;
+}
+.btn-calculate:hover {
+    background-color: #e5bd40;
+    transform: scale(1.02);
+}
+
+/* === ESTILOS DE RESULTADOS (LAS 3 TARJETAS) === */
+.result-card {
+    border: none;
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+.result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Bordes superiores de colores */
+.border-needs { border-top: 5px solid var(--color-needs); }
+.border-wants { border-top: 5px solid var(--color-wants); }
+.border-savings { border-top: 5px solid var(--color-savings); }
+
+/* Textos de colores */
+.text-needs { color: var(--color-needs); }
+.text-wants { color: var(--color-wants); }
+.text-savings { color: #dcb342; /* Un poco más oscuro para leerse bien */ }
+
+/* Círculos de iconos */
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+.bg-needs { background-color: var(--color-needs); }
+.bg-wants { background-color: var(--color-wants); }
+.bg-savings { background-color: var(--color-savings); }
+
+/* === GRÁFICO DE PASTEL (CSS PURO) === */
+.chart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.pie-chart {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Truco de CSS para hacer un gráfico circular con gradiente cónico */
+    background: conic-gradient(
+        var(--color-needs) 0% 50%,   /* 0 a 50% Azul */
+        var(--color-wants) 50% 80%,  /* 50 a 80% Aqua (30% total) */
+        var(--color-savings) 80% 100% /* 80 a 100% Amarillo (20% total) */
+    );
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+}
+/* Agujero del centro para hacerlo "Donut Chart" */
+.pie-chart::after {
+    content: "FINY";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px; height: 120px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+/* Animación simple */
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Ajustes Móviles */
+@media (max-width: 768px) {
+    .calculator-card { padding: 20px; }
+    .display-6 { font-size: 1.5rem; }
+}
+/* Ajusta el color del body al cambiar de tamaño la pantalla */
+
+/* PANTALLA PEQUEÑA */
+@media (min-width: 600px) {
+    body {
+        background-color: #e5ff00;
+        flex-direction: row;
+    }
+}
+/* PANTALLA MEDIANA */
+@media (min-width: 900px) {
+    body {
+        background-color: #00ff62;
+        flex-direction: column;
+    }
+}
+/* PANTALLA GRANDE */
+@media (min-width: 1200px) {
+    body {
+        background-color: #3300ff;
+        flex-direction: column;
+    }
+}
+/* PANTALLA EXTRA-GRANDE */
+@media (min-width: 1300px) {
+    body {
+        background-color: #60330e87;
+        flex-direction: column;
+    }
+}
+
+footer{
+  background-color:#0f5C29;
+  color:white;
+  text-align:center;
+  padding:2rem;
+  margin-top:2rem;
+  }
+
+.social a{
+  display:inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background-color:white;
+  color:#0f5C29;
+  border-radius: 50%;
+  text-decoration:none;
+  margin: 0 1rem;
+  font-size:1.2rem;
+  }
